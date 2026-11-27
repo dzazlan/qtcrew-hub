@@ -52,7 +52,7 @@ where id = (select id from auth.users where email = 'you@example.com');
 ### 4. Deploy to GitHub Pages
 
 1. Push this folder to a GitHub repository (default branch `main`).
-2. **Settings → Secrets and variables → Actions:** add `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`.
+2. Put your project URL and **anon** key in `.env.production` (committed; both are public by design). Alternatively add `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` under **Settings → Secrets and variables → Actions**; secrets take priority.
 3. **Settings → Pages → Build and deployment:** set **Source** to **GitHub Actions**.
 4. Push to `main` (or run the workflow manually). The site appears at `https://<user>.github.io/<repo>/`.
 5. Add that URL to Supabase **Site URL** / **Redirect URLs** so Discord and magic-link sign-in return to it.
