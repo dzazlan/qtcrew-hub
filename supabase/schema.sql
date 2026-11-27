@@ -631,6 +631,21 @@ create policy notifications_update on public.notifications for update to authent
 drop policy if exists notifications_delete on public.notifications;
 create policy notifications_delete on public.notifications for delete to authenticated using (user_id = auth.uid());
 
+-- Table privileges. Newer Supabase projects no longer grant these automatically for tables
+-- created in SQL, and without them every request fails with 403 before RLS is even checked.
+-- RLS policies above still decide which rows each user can see or change.
+grant usage on schema public to anon, authenticated;
+grant select, insert, update, delete on all tables in schema public to authenticated;
+grant usage, select on all sequences in schema public to authenticated;
+alter default privileges in schema public grant select, insert, update, delete on tables to authenticated;
+alter default privileges in schema public grant usage, select on sequences to authenticated;
+
+-- Helper functions used inside RLS policies
+grant execute on function public.is_member()        to authenticated;
+grant execute on function public.is_mod()           to authenticated;
+grant execute on function public.is_admin()         to authenticated;
+grant execute on function public.can_post_in(uuid)  to authenticated;
+
 -- RPC grants
 grant execute on function public.redeem_invite(text, text)       to authenticated;
 grant execute on function public.username_available(text)        to authenticated;
