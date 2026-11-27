@@ -1,0 +1,107 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --bg: #000000;
+    --surface: #161618;
+    --surface-2: #1e1e1e;
+    --hairline: #2f3336;
+    --ink: #e7e9ea;
+    --muted: #71767b;
+  }
+
+  html {
+    background-color: var(--bg);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    min-height: 100dvh;
+    background-color: var(--bg);
+    color: var(--ink);
+    overscroll-behavior-y: none;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* iOS zooms into inputs under 16px; keep form text at 16px on touch devices */
+  @media (pointer: coarse) {
+    input,
+    textarea,
+    select {
+      font-size: max(16px, 1em);
+    }
+  }
+
+  ::selection {
+    background-color: rgba(29, 155, 240, 0.4);
+  }
+
+  :focus-visible {
+    outline: 2px solid #1d9bf0;
+    outline-offset: 2px;
+  }
+
+  button {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #2f3336 transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background: #2f3336;
+    border-radius: 9999px;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .pt-safe {
+    padding-top: env(safe-area-inset-top);
+  }
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* react-tweet: blend embedded X posts into the OLED theme */
+.qt-tweet .react-tweet-theme {
+  --tweet-container-margin: 0;
+  --tweet-bg-color: #000000;
+  --tweet-bg-color-hover: #080808;
+  --tweet-border: 1px solid #2f3336;
+  --tweet-font-color: #e7e9ea;
+  --tweet-font-color-secondary: #71767b;
+  --tweet-color-blue-primary: #1d9bf0;
+  max-width: 100%;
+  min-width: 0;
+}
